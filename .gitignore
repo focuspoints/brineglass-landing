@@ -1,0 +1,6 @@
+BUILD_NOTES.txt
+node_modules/
+out/
+.claude/
+.env
+*.swp
