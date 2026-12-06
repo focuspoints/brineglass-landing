@@ -1,6 +1,6 @@
 // The item strip's geometry, selection, and item-on-item use.
-import { addItem, hasItem, itemName, removeItem } from './state.js';
-import { refuse, speakWren, stampTicketLines } from './dialogue.js';
+import { itemName } from './state.js';
+import { refuse, stampTicketLines } from './dialogue.js';
 export const INV_LAYOUT = {
  startX: 166,
  top: 706,
@@ -67,15 +67,4 @@ export function combineItems(state, heldId, targetId) {
  state.selected = null;
  refuse(state, `The ${itemName(state, heldId)} and the ${itemName(state, targetId)} have nothing to say to each other.`);
  return false;
-}
-/** Picking up a thing Wren has earned, with the one line that tells her what it is for. */
-export function collect(state, id, lines) {
- addItem(state, id);
- if (lines && lines.length > 0) speakWren(state, lines);
-}
-export function giveBack(state, id) {
- removeItem(state, id);
-}
-export function carrying(state, id) {
- return hasItem(state, id);
 }

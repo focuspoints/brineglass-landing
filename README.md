@@ -45,8 +45,8 @@ The whole game can be finished with either device. Dialogue appears at once; a c
 
 | File | URL | What it shows |
 | --- | --- | --- |
-| `screenshots/1-cover.jpg` | `?shot=cover` | The mid-game cover: the dark lantern, Wren and Ivo, labelled LANTERN / IVO / FOG BELL hotspots, Ivo remembering Mira's ticket, and TICKET + WICK in the strip. |
-| `screenshots/2-talk.jpg` | `?shot=talk` | Ivo mid-conversation, with a memory line about the stamped ticket and what remains. |
+| `screenshots/1-cover.jpg` | `?shot=cover` | The mid-game cover: the cold lantern with its wick showing, Wren and Ivo, labelled LANTERN / IVO / FOG BELL hotspots, Ivo answering Wren's find ("You found her ticket"), and TICKET + WICK in the strip. |
+| `screenshots/2-talk.jpg` | `?shot=talk` | Ivo mid-conversation, remembering the lamp Wren lit ("There she burns...") and naming the one thing left. |
 | `screenshots/3-lantern.jpg` | `?shot=lantern` | The use moment: the wick set and oil poured, the lamp warming the boards, with Wren at the post. |
 | `screenshots/4-ending.jpg` | `?shot=ending` | The ending: lantern lit, bell ringing, Mira at the slip, the ferry casting off, and the play-again card. |
 

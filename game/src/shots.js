@@ -61,12 +61,6 @@ export function applyShot(state, name) {
   state.flags = {
    ...state.flags,
    ...ALL_DONE,
-   introDone: true,
-   talkedToIvo: true,
-   ticketFound: true,
-   noteRead: true,
-   crateOpen: true,
-   wickTaken: true,
    oilTaken: false,
    wickInLamp: false,
    oilInLamp: false,
@@ -87,10 +81,10 @@ export function applyShot(state, name) {
   state.wren.facing = -1;
   state.time = 7.4;
   state.dialogue = DIALOGUE('IVO', [
-   "That's Mira's hand. She'll come if the bell sounds.",
+   "You found her ticket. She'll come if the bell sounds.",
    "Now the ticket wants the stamp. The booth keeps it, but the booth keeps its latch, too.",
   ]);
-  state.pointer = { x: 285, y: 455, inside: true };
+  state.pointer = { x: 300, y: 545, inside: true };
   state.lastDone = 'ticket';
   state.ivoSeen = 'ticket';
  } else if (name === 'talk') {
@@ -101,12 +95,12 @@ export function applyShot(state, name) {
   state.wren.facing = 1;
   state.time = 8.2;
   state.dialogue = DIALOGUE('IVO', [
-   'Stamped. The inspector can read it and row home with his opinions.',
+   'There she burns. Amber does more for a ferryman than a prayer.',
    "Lit, stamped, and the tongue's back in the bell. One thing left, and it's the loud one.",
   ]);
   state.pointer = { x: 800, y: 520, inside: true };
-  state.lastDone = 'ticketStamped';
-  state.ivoSeen = 'ticketStamped';
+  state.lastDone = 'lantern';
+  state.ivoSeen = 'lantern';
  } else if (name === 'lantern') {
   state.flags = { ...state.flags, ...ALL_DONE };
   state.inventory = ['ticket', 'stamp'];

@@ -96,6 +96,25 @@ export function drawFarLayer(ctx) {
   ctx.quadraticCurveTo(x + len * 0.5, y - 1.5, x + len, y);
   ctx.stroke();
  }
+ const low = ctx.createLinearGradient(0, 392, 0, 434);
+ low.addColorStop(0, 'rgba(150, 190, 184, 0)');
+ low.addColorStop(1, 'rgba(170, 204, 196, 0.055)');
+ ctx.fillStyle = low;
+ ctx.fillRect(0, 392, 1280, 42);
+ for (const [x, warm] of [[86, 1], [150, 0], [232, 1]]) {
+  radialWash(ctx, x, 433, 0, warm ? 17 : 12, [
+   [0, warm ? 'rgba(255, 196, 112, 0.5)' : 'rgba(196, 222, 210, 0.4)'],
+   [1, 'rgba(255, 196, 112, 0)'],
+  ]);
+  ctx.fillStyle = warm ? 'rgba(255, 208, 132, 0.9)' : 'rgba(206, 228, 214, 0.8)';
+  ctx.fillRect(x - 1, 432, 2, 2);
+  ctx.strokeStyle = 'rgba(255, 200, 120, 0.12)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(x, 438);
+  ctx.lineTo(x, 450 + (x % 7));
+  ctx.stroke();
+ }
  const ferryReflection = ctx.createLinearGradient(0, 500, 0, 574);
  ferryReflection.addColorStop(0, 'rgba(4, 10, 13, 0.38)');
  ferryReflection.addColorStop(1, 'rgba(4, 10, 13, 0)');
@@ -477,19 +496,33 @@ function drawLanternPost(ctx, lit) {
   ctx.moveTo(264, 356);
   ctx.lineTo(292, 346);
   ctx.stroke();
-  ctx.fillStyle = 'rgba(9, 16, 17, 0.85)';
+  ctx.fillStyle = 'rgba(9, 16, 17, 0.9)';
   ctx.beginPath();
-  ctx.ellipse(300, 398, 15, 5, 0, 0, Math.PI * 2);
+  ctx.ellipse(300, 399, 16, 5.5, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(104, 92, 68, 0.8)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(196, 160, 92, 0.62)';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.ellipse(300, 398, 15, 4.6, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(214, 198, 158, 0.85)';
+  ctx.lineWidth = 2.6;
   ctx.beginPath();
   ctx.moveTo(300, 397);
-  ctx.lineTo(300, 384);
+  ctx.lineTo(300, 381);
   ctx.stroke();
-  ctx.fillStyle = 'rgba(32, 25, 17, 0.9)';
+  ctx.fillStyle = 'rgba(48, 37, 24, 0.95)';
   ctx.beginPath();
-  ctx.arc(300, 383, 2.2, 0, Math.PI * 2);
+  ctx.arc(300, 380, 2.8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(222, 235, 224, 0.3)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(338, 356);
+  ctx.lineTo(338, 394);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255, 186, 96, 0.10)';
+  polygon(ctx, [[260, 354], [268, 351], [268, 392], [260, 396]]);
   ctx.fill();
   ctx.restore();
  }

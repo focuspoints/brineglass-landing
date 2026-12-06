@@ -18,6 +18,24 @@ const SECONDARY = {
  clapper: 'IRON',
  stamp: 'STATION',
 };
+/** Each hotspot's drawn mark: centre, radii, and the name the focus ring prints. */
+const SPOT_MARKS = {
+ lantern: [300, 372, 54, 80, 'LANTERN'],
+ ivo: [840, 558, 48, 34, 'IVO'],
+ bell: [944, 452, 48, 72, 'FOG BELL'],
+ ticket: [543, 602, 34, 16, 'TICKET'],
+ note: [604, 652, 25, 14, 'NOTE'],
+ bench: [552, 622, 74, 28, 'BENCH'],
+ crate: [198, 636, 60, 36, 'OIL CRATE'],
+ wick: [181, 628, 24, 18, 'WICK'],
+ oil: [234, 640, 22, 24, 'OIL'],
+ hook: [1008, 600, 16, 52, 'BOAT HOOK'],
+ slate: [1070, 500, 38, 48, 'TIDE SLATE'],
+ dial: [1184, 628, 32, 32, 'DIAL'],
+ window: [1150, 530, 64, 68, 'BOOTH'],
+ clapperShelf: [1158, 548, 20, 32, 'CLAPPER'],
+ stampShelf: [1211, 550, 22, 28, 'STAMP'],
+};
 let measureCanvas = null;
 /** Height and side of the dialogue panel. It moves opposite Wren, so the clerk and her work stay visible. */
 export function dialoguePanelRect(state) {
@@ -25,10 +43,10 @@ export function dialoguePanelRect(state) {
  const text = line ? line.text : '';
  if (!measureCanvas) measureCanvas = document.createElement('canvas');
  const ctx = measureCanvas.getContext('2d');
- ctx.font = `24px ${SERIF}`;
+ ctx.font = `26px ${SERIF}`;
  const lines = wrapLines(ctx, text, 500);
  const shown = Math.max(1, Math.min(4, lines.length));
- const height = Math.min(196, 58 + shown * 30 + 14);
+ const height = Math.min(214, 58 + shown * 32 + 14);
  const width = DIALOGUE.right - DIALOGUE.x;
  const left = state.wren && state.wren.x < 640 ? VIEW.w - DIALOGUE.x - width : DIALOGUE.x;
  return { x: left, y: DIALOGUE.bottom - height, w: width, h: height };
@@ -141,17 +159,17 @@ export function drawDialogue(ctx, state) {
  const portraitY = panel.y + 52;
  drawSpeakerPortrait(ctx, line.who, panel.x + 44, portraitY, 28, state.flags.lanternLit);
  ctx.fillStyle = 'rgba(255, 191, 101, 0.9)';
- ctx.font = `700 11px ${UI_FONT}`;
+ ctx.font = `700 13px ${UI_FONT}`;
  ctx.textAlign = 'left';
  drawSpacedText(ctx, line.who, panel.x + 84, panel.y + 24, 2.2, 'left');
  ctx.fillStyle = PALETTE.bone;
- ctx.font = `24px ${SERIF}`;
+ ctx.font = `26px ${SERIF}`;
  ctx.textBaseline = 'alphabetic';
  const textX = panel.x + 84;
  const maxWidth = panel.w - 84 - 24;
  const lines = wrapLines(ctx, line.text, maxWidth).slice(0, 4);
  lines.forEach((textLine, i) => {
-  ctx.fillText(textLine, textX, panel.y + 54 + i * 30);
+  ctx.fillText(textLine, textX, panel.y + 54 + i * 32);
  });
  const blink = 0.55 + Math.sin(state.time * 3.5) * 0.2;
  ctx.globalAlpha = blink;
@@ -209,7 +227,7 @@ export function drawInventory(ctx, state) {
   ctx.stroke();
  }
  ctx.fillStyle = 'rgba(255, 196, 112, 0.72)';
- ctx.font = `700 10px ${UI_FONT}`;
+ ctx.font = `700 11px ${UI_FONT}`;
  ctx.textAlign = 'left';
  drawSpacedText(ctx, 'WREN CARRIES', 36, y + 26, 1.6, 'left');
  ctx.fillStyle = 'rgba(201, 199, 178, 0.5)';
@@ -252,17 +270,17 @@ export function drawInventory(ctx, state) {
    ctx.stroke();
    continue;
   }
-  drawItemIcon(ctx, id, state, r.x + 38, r.y + 38, 52);
+  drawItemIcon(ctx, id, state, r.x + 40, r.y + 40, 56);
   ctx.fillStyle = selected ? PALETTE.amberHot : PALETTE.bone;
-  ctx.font = `700 15px ${UI_FONT}`;
+  ctx.font = `700 17px ${UI_FONT}`;
   ctx.textAlign = 'left';
   ctx.fillText(itemShort(state, id), r.x + 72, r.y + 34);
   ctx.fillStyle = 'rgba(196, 195, 174, 0.55)';
-  ctx.font = `9px ${UI_FONT}`;
+  ctx.font = `10px ${UI_FONT}`;
   drawSpacedText(ctx, id === 'ticket' && state.flags.ticketStamped ? 'STAMPED' : SECONDARY[id] ?? '', r.x + 72, r.y + 49, 1, 'left');
   if (selected) {
    ctx.fillStyle = 'rgba(255, 196, 112, 0.9)';
-   ctx.font = `700 8px ${UI_FONT}`;
+   ctx.font = `700 9px ${UI_FONT}`;
    ctx.textAlign = 'right';
    drawSpacedText(ctx, 'READY', r.x + r.w - 8, r.y + 14, 1, 'right');
   }
@@ -331,26 +349,26 @@ export function drawHotspotUI(ctx, state) {
   ctx.moveTo(spot.x, lineTop);
   ctx.lineTo(spot.x, lineBottom);
   ctx.stroke();
-  ctx.font = `700 16px ${UI_FONT}`;
-  const width = Math.ceil(measureLabel(ctx, spot.label)) + 26;
+  ctx.font = `700 18px ${UI_FONT}`;
+  const width = Math.ceil(measureLabel(ctx, spot.label)) + 28;
   const bx = spot.x - width / 2;
   const by = labelY - 14;
   ctx.fillStyle = 'rgba(5, 14, 17, 0.86)';
-  fillRoundRect(ctx, bx, by, width, 27, 4);
+  fillRoundRect(ctx, bx, by, width, 29, 4);
   ctx.strokeStyle = `${spot.color}0.55)`;
   ctx.lineWidth = 1;
-  roundRect(ctx, bx, by, width, 27, 4);
+  roundRect(ctx, bx, by, width, 29, 4);
   ctx.stroke();
   ctx.fillStyle = PALETTE.bone;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  drawSpacedText(ctx, spot.label, spot.x, by + 14, 1.7, 'center');
+  drawSpacedText(ctx, spot.label, spot.x, by + 15, 1.7, 'center');
   ctx.fillStyle = `${spot.color}0.8)`;
   ctx.beginPath();
-  ctx.moveTo(bx + 10, by + 13.5);
-  ctx.lineTo(bx + 13, by + 10.5);
-  ctx.lineTo(bx + 16, by + 13.5);
-  ctx.lineTo(bx + 13, by + 16.5);
+  ctx.moveTo(bx + 10, by + 14.5);
+  ctx.lineTo(bx + 13, by + 11.5);
+  ctx.lineTo(bx + 16, by + 14.5);
+  ctx.lineTo(bx + 13, by + 17.5);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
@@ -379,24 +397,7 @@ export function drawHotspotUI(ctx, state) {
  }
  if (state.hover?.spot) {
   const spot = state.hover.spot;
-  const anchors = {
-   lantern: [300, 372, 54, 80],
-   ivo: [840, 558, 48, 34],
-   bell: [944, 452, 48, 72],
-   ticket: [543, 602, 34, 16],
-   note: [604, 652, 25, 14],
-   bench: [552, 622, 74, 28],
-   crate: [198, 636, 60, 36],
-   wick: [181, 628, 24, 18],
-   oil: [234, 640, 22, 24],
-   hook: [1008, 600, 16, 52],
-   slate: [1070, 500, 38, 48],
-   dial: [1184, 628, 32, 32],
-   window: [1150, 530, 64, 68],
-   clapperShelf: [1158, 548, 20, 32],
-   stampShelf: [1211, 550, 22, 28],
-  };
-  const a = anchors[spot];
+  const a = SPOT_MARKS[spot];
   if (a) {
    const kind = state.selected ? 'rgba(255, 210, 130, 0.7)' : 'rgba(255, 197, 111, 0.55)';
    ctx.save();
@@ -412,24 +413,7 @@ export function drawHotspotUI(ctx, state) {
  }
  if (state.focus) {
   const spot = state.focus;
-  const anchors = {
-   lantern: [300, 372, 54, 80, 'LANTERN'],
-   ivo: [840, 558, 48, 34, 'IVO'],
-   bell: [944, 452, 48, 72, 'FOG BELL'],
-   ticket: [543, 602, 34, 16, 'TICKET'],
-   note: [604, 652, 25, 14, 'NOTE'],
-   bench: [552, 622, 74, 28, 'BENCH'],
-   crate: [198, 636, 60, 36, 'OIL CRATE'],
-   wick: [181, 628, 24, 18, 'WICK'],
-   oil: [234, 640, 22, 24, 'OIL'],
-   hook: [1008, 600, 16, 52, 'BOAT HOOK'],
-   slate: [1070, 500, 38, 48, 'TIDE SLATE'],
-   dial: [1184, 628, 32, 32, 'DIAL'],
-   window: [1150, 530, 64, 68, 'BOOTH'],
-   clapperShelf: [1158, 548, 20, 32, 'CLAPPER'],
-   stampShelf: [1211, 550, 22, 28, 'STAMP'],
-  };
-  const a = anchors[spot];
+  const a = SPOT_MARKS[spot];
   if (a) {
    ctx.save();
    ctx.strokeStyle = 'rgba(255, 218, 150, 0.9)';

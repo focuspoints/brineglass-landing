@@ -24,12 +24,6 @@ export const PALETTE = {
  white: '#f6f0df',
  black: '#03080b',
 };
-export function clamp(value, low, high) {
- return value < low ? low : value > high ? high : value;
-}
-export function lerp(a, b, t) {
- return a + (b - a) * t;
-}
 /** A small deterministic random source, so the painted grain is the same on every visit. */
 export function makeRng(seed) {
  let a = seed >>> 0;
@@ -59,10 +53,6 @@ export function roundRect(ctx, x, y, w, h, r) {
 export function fillRoundRect(ctx, x, y, w, h, r) {
  roundRect(ctx, x, y, w, h, r);
  ctx.fill();
-}
-export function strokeRoundRect(ctx, x, y, w, h, r) {
- roundRect(ctx, x, y, w, h, r);
- ctx.stroke();
 }
 /** A closed polygon from [x, y] pairs. */
 export function polygon(ctx, points) {
@@ -129,27 +119,4 @@ export function wavyBand(ctx, x0, x1, y, amplitude, step, phase) {
   const yy = y + Math.sin(x * 0.016 + phase) * amplitude + Math.sin(x * 0.043 + phase * 1.7) * amplitude * 0.35;
   ctx.lineTo(x, yy);
  }
-}
-/**
- * Draws a figure as a near-black painted silhouette with a faint rim on the lamp side. `body`
- * is called inside a translated, facing-flipped frame whose origin is the figure's feet.
- */
-export function withFigure(ctx, x, y, facing, scale, body) {
- ctx.save();
- ctx.translate(x, y);
- ctx.scale(facing * scale, scale);
- body();
- ctx.restore();
-}
-/** A soft, slightly irregular painted edge, so shapes do not read as clean vector rectangles. */
-export function grainPath(ctx, points, rng, jitter) {
- ctx.beginPath();
- for (let i = 0; i < points.length; i += 1) {
-  const [x, y] = points[i];
-  const jx = x + (rng() - 0.5) * jitter;
-  const jy = y + (rng() - 0.5) * jitter;
-  if (i === 0) ctx.moveTo(jx, jy);
-  else ctx.lineTo(jx, jy);
- }
- ctx.closePath();
 }

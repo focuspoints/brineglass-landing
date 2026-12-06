@@ -11,18 +11,48 @@ export function drawFigureShadow(ctx, x, y, width, alpha = 0.32) {
 }
 function rimColors(lit) {
  return {
-  edge: lit ? 'rgba(255, 190, 98, 0.78)' : 'rgba(139, 190, 180, 0.46)',
-  soft: lit ? 'rgba(255, 172, 74, 0.40)' : 'rgba(114, 164, 158, 0.24)',
-  face: lit ? 'rgba(255, 198, 118, 0.28)' : 'rgba(150, 189, 179, 0.16)',
+  edge: lit ? 'rgba(255, 190, 98, 0.9)' : 'rgba(150, 203, 192, 0.66)',
+  soft: lit ? 'rgba(255, 172, 74, 0.5)' : 'rgba(120, 176, 168, 0.38)',
+  face: lit ? 'rgba(255, 198, 118, 0.34)' : 'rgba(158, 200, 190, 0.24)',
+  far: lit ? 'rgba(255, 196, 112, 0.3)' : 'rgba(146, 194, 186, 0.28)',
  };
 }
 /** A breath of pale fog behind a figure, so a silhouette never melts into the hull. */
 export function drawFigureHalo(ctx, x, y, scale = 1) {
- radialWash(ctx, x, y - 70 * scale, 6, 96 * scale, [
-  [0, 'rgba(139, 180, 172, 0.075)'],
-  [0.55, 'rgba(120, 163, 158, 0.045)'],
+ radialWash(ctx, x, y - 84 * scale, 6, 116 * scale, [
+  [0, 'rgba(150, 192, 184, 0.11)'],
+  [0.5, 'rgba(128, 172, 166, 0.06)'],
   [1, 'rgba(110, 154, 150, 0)'],
  ]);
+ radialWash(ctx, x, y - 118 * scale, 4, 54 * scale, [
+  [0, 'rgba(176, 211, 201, 0.10)'],
+  [0.6, 'rgba(146, 190, 184, 0.045)'],
+  [1, 'rgba(130, 175, 172, 0)'],
+ ]);
+}
+/** One lamp-side rim along a cloak, plus the faint cool edge on the far side. */
+function rimPass(ctx, localRim, rim, width, top, bottom, headX, headY, headR, arc) {
+ const rx = localRim * width;
+ ctx.strokeStyle = rim.edge;
+ ctx.lineWidth = 1.9;
+ ctx.beginPath();
+ ctx.moveTo(rx - localRim * 5, top);
+ ctx.quadraticCurveTo(rx + localRim * 4, (top + bottom) / 2, rx + localRim * 4, bottom);
+ ctx.stroke();
+ ctx.strokeStyle = rim.soft;
+ ctx.lineWidth = 5;
+ ctx.stroke();
+ ctx.strokeStyle = rim.edge;
+ ctx.lineWidth = 1.5;
+ ctx.beginPath();
+ ctx.arc(headX, headY, headR, localRim > 0 ? -arc : Math.PI - arc, localRim > 0 ? arc / 1.75 : Math.PI + arc / 1.75);
+ ctx.stroke();
+ ctx.strokeStyle = rim.far;
+ ctx.lineWidth = 1.1;
+ ctx.beginPath();
+ ctx.moveTo(rx - localRim * width * 0.9, top + 6);
+ ctx.quadraticCurveTo(rx - localRim * width * 1.15, (top + bottom) / 2, rx - localRim * width * 1.05, bottom + 2);
+ ctx.stroke();
 }
 /** Wren: a long cloak, a peaked cap, and a clerk's satchel. */
 export function drawWren(ctx, wren, { lit = false, scale = 1 } = {}) {
@@ -36,8 +66,8 @@ export function drawWren(ctx, wren, { lit = false, scale = 1 } = {}) {
  ctx.scale(wren.facing * scale, scale);
  drawFigureShadow(ctx, 0, -bob, 27, 0.32);
  const cloth = ctx.createLinearGradient(0, -128, 0, 0);
- cloth.addColorStop(0, '#12262b');
- cloth.addColorStop(0.45, '#0b1a1f');
+ cloth.addColorStop(0, '#17313a');
+ cloth.addColorStop(0.45, '#0d2229');
  cloth.addColorStop(1, '#050c0f');
  ctx.fillStyle = '#040a0d';
  ctx.beginPath();
@@ -59,8 +89,8 @@ export function drawWren(ctx, wren, { lit = false, scale = 1 } = {}) {
  ctx.closePath();
  ctx.fillStyle = cloth;
  ctx.fill();
- ctx.strokeStyle = 'rgba(138, 180, 171, 0.32)';
- ctx.lineWidth = 1.1;
+ ctx.strokeStyle = 'rgba(150, 195, 184, 0.5)';
+ ctx.lineWidth = 1.25;
  ctx.stroke();
  ctx.strokeStyle = 'rgba(92, 132, 128, 0.13)';
  ctx.lineWidth = 1.3;
@@ -117,21 +147,7 @@ export function drawWren(ctx, wren, { lit = false, scale = 1 } = {}) {
  ctx.fill();
  ctx.fillStyle = lit ? 'rgba(255, 186, 92, 0.4)' : 'rgba(180, 190, 172, 0.2)';
  ctx.fillRect(localRim * 14 - 3, -52, 6, 2);
- const rx = localRim * 24;
- ctx.strokeStyle = rim.edge;
- ctx.lineWidth = 1.7;
- ctx.beginPath();
- ctx.moveTo(rx - localRim * 6, -118);
- ctx.quadraticCurveTo(rx + localRim * 3, -82, rx + localRim * 4, -16);
- ctx.stroke();
- ctx.strokeStyle = rim.soft;
- ctx.lineWidth = 4;
- ctx.stroke();
- ctx.strokeStyle = rim.edge;
- ctx.lineWidth = 1.4;
- ctx.beginPath();
- ctx.arc(2, -146, 12.8, localRim > 0 ? -1.6 : Math.PI - 1.6, localRim > 0 ? 0.9 : Math.PI + 0.9);
- ctx.stroke();
+ rimPass(ctx, localRim, rim, 24, -118, -16, 2, -146, 12.8, 1.6);
  ctx.restore();
 }
 /** Ivo: barrel chest, sou'wester, pipe. He can also hold the ferry's mooring rope. */
@@ -288,21 +304,7 @@ export function drawIvo(ctx, x, y, { lit = false, scale = 1, facing = -1, holdin
  ctx.fillStyle = 'rgba(150, 184, 172, 0.2)';
  ctx.fillRect(-34, -8, 14, 1.6);
  ctx.fillRect(20, -8, 14, 1.6);
- const rx = localRim * 40;
- ctx.strokeStyle = rim.edge;
- ctx.lineWidth = 1.8;
- ctx.beginPath();
- ctx.moveTo(rx - localRim * 4, -126);
- ctx.quadraticCurveTo(rx + localRim * 6, -76, rx + localRim * 4, -12);
- ctx.stroke();
- ctx.strokeStyle = rim.soft;
- ctx.lineWidth = 5;
- ctx.stroke();
- ctx.strokeStyle = rim.edge;
- ctx.lineWidth = 1.5;
- ctx.beginPath();
- ctx.arc(-1, -150, 13.8, localRim > 0 ? -1.5 : Math.PI - 1.5, localRim > 0 ? 0.8 : Math.PI + 0.8);
- ctx.stroke();
+ rimPass(ctx, localRim, rim, 40, -126, -12, -1, -150, 13.8, 1.5);
  ctx.restore();
 }
 /** Mira: a narrow coat, a trailing scarf, a bag she went back for. */
@@ -387,20 +389,6 @@ export function drawMira(ctx, mira, { lit = false, scale = 1 } = {}) {
  ctx.stroke();
  ctx.fillStyle = 'rgba(202, 172, 118, 0.2)';
  ctx.fillRect(localRim * 14 - 4, -53, 8, 1.6);
- const rx = localRim * 20;
- ctx.strokeStyle = rim.edge;
- ctx.lineWidth = 1.5;
- ctx.beginPath();
- ctx.moveTo(rx - localRim * 3, -106);
- ctx.quadraticCurveTo(rx + localRim * 3, -60, rx + localRim * 3, -12);
- ctx.stroke();
- ctx.strokeStyle = rim.soft;
- ctx.lineWidth = 4;
- ctx.stroke();
- ctx.strokeStyle = rim.edge;
- ctx.lineWidth = 1.3;
- ctx.beginPath();
- ctx.arc(1, -128, 11.8, localRim > 0 ? -1.5 : Math.PI - 1.5, localRim > 0 ? 0.9 : Math.PI + 0.9);
- ctx.stroke();
+ rimPass(ctx, localRim, rim, 20, -106, -12, 1, -128, 11.8, 1.5);
  ctx.restore();
 }

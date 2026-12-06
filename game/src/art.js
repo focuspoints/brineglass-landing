@@ -186,7 +186,7 @@ export function paintScene(ctx, state) {
  drawRain(ctx, t);
  const vignette = ctx.createRadialGradient(610, 430, 260, 640, 430, 830);
  vignette.addColorStop(0, 'rgba(3, 8, 10, 0)');
- vignette.addColorStop(1, 'rgba(2, 6, 8, 0.42)');
+ vignette.addColorStop(1, 'rgba(2, 6, 8, 0.33)');
  ctx.fillStyle = vignette;
  ctx.fillRect(0, 0, 1280, 800);
 }

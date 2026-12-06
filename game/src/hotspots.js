@@ -466,9 +466,6 @@ const HOTSPOTS = [
   },
  },
 ];
-export function allHotspots() {
- return HOTSPOTS;
-}
 export function getSpot(id) {
  return HOTSPOTS.find((spot) => spot.id === id) ?? null;
 }
